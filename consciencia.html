@@ -218,6 +218,14 @@ body{background:#0E2620}
 .ch,.consc{background:transparent!important}
 .ch .lead,.consc .lead,.consc p{text-shadow:0 1px 12px rgba(14,38,32,.85)}
 .logo-pie{width:72px;height:72px;border-radius:50%;object-fit:cover;box-shadow:0 0 18px rgba(217,181,94,.25)}
+/* Barra fija para sumarse (pedido 06/12: que el WhatsApp se vea apenas abre, sobre todo al llegar por el QR de un flyer) */
+.unirse{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(14,38,32,.96);border-top:1px solid #27503F;backdrop-filter:blur(6px)}
+.unirse a{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:40px;font-weight:800;font-size:15.5px;text-decoration:none;padding:14px 16px}
+.unirse .u-wa{flex:1;background:linear-gradient(135deg,#F0D58E,#D9B55E);color:#0E2620}
+.unirse .u-ig{border:1px solid #D9B55E;color:#F0D58E;padding:14px}
+@media(max-width:760px){.unirse{display:flex}body{padding-bottom:84px}}
+body.desde-flyer .unirse{display:flex}
+body.desde-flyer{padding-bottom:84px}
 </style>
 </head>
 <body>
@@ -450,6 +458,40 @@ if(window.supabase){
   }
   const pedir=()=>{if(!pend){pend=true;requestAnimationFrame(pintar);}};
   addEventListener('scroll',pedir,{passive:true});addEventListener('resize',pedir);pintar();
+})();
+</script>
+<div class="unirse" id="unirse">
+  <a class="u-wa" href="https://chat.whatsapp.com/EYAg6qOjwq3F9mv6li9QfY" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.23-9.43 9.44-9.43a9.4 9.4 0 0 1 9.43 9.44c0 5.2-4.23 9.43-9.44 9.43M20.08 3.9A11.3 11.3 0 0 0 12.05.6C5.8.6.7 5.7.7 11.95c0 2 .52 3.95 1.52 5.67L.6 23.4l5.9-1.55a11.3 11.3 0 0 0 5.54 1.41h.01c6.26 0 11.35-5.09 11.35-11.35 0-3.03-1.18-5.89-3.32-8.03"/></svg>Unirme al grupo de WhatsApp</a>
+  <a class="u-ig" href="https://www.instagram.com/conscienciaenbuzios" target="_blank" rel="noopener" aria-label="Instagram"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+</div>
+<script>
+/* Flyers pegados con QR por lugar: conscienciaenbuzios.vercel.app/inicio?o=CB-01
+   Guarda (anónimo, sin datos personales) la visita y los toques en WhatsApp / Instagram en regalo_eventos (pagina 'consciencia').
+   El admin lo muestra en Encuentros → Consciencia → 📄 Flyers. */
+(function(){
+  let o='';
+  try{
+    const q=new URLSearchParams(location.search),r=(q.get('o')||q.get('utm_source')||'').trim();
+    if(r)sessionStorage.setItem('cons_o',r.slice(0,40));
+    o=sessionStorage.getItem('cons_o')||'';
+    if(!o&&document.referrer&&!document.referrer.includes(location.host))o='ref:'+new URL(document.referrer).hostname;
+  }catch(e){}
+  const flyer=/^CB-\d{1,3}$/i.test(o)?o.toUpperCase():null;
+  if(flyer)document.body.classList.add('desde-flyer');
+  let sb=null;try{if(window.supabase)sb=supabase.createClient(SUPA_URL,SUPA_KEY);}catch(e){}
+  function ev(tipo){
+    if(!sb)return;
+    let idioma='es';try{idioma=localStorage.getItem('jcc_lang')||'es';}catch(e){}
+    const now=new Date();
+    try{sb.from('regalo_eventos').insert({data:{tipo,pagina:'consciencia',flyer,origen:flyer||o||'directo',idioma,
+      fecha:now.toISOString().split('T')[0],mes:now.toISOString().slice(0,7),ts:now.toISOString()}}).then(()=>{},()=>{});}catch(e){}
+  }
+  try{const k='cons_pv_'+(flyer||o||'d');if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');ev('page_view');}}catch(e){ev('page_view');}
+  document.addEventListener('click',e=>{
+    const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+    if(a.href.includes('chat.whatsapp.com'))ev('cons_whatsapp');
+    else if(a.href.includes('instagram.com/conscienciaenbuzios'))ev('cons_instagram');
+  },true);
 })();
 </script>
 <script src="v2_i18n.js"></script>
