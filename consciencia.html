@@ -480,12 +480,26 @@ if(window.supabase){
   if(flyer)document.body.classList.add('desde-flyer');
   let sb=null;try{if(window.supabase)sb=supabase.createClient(SUPA_URL,SUPA_KEY);}catch(e){}
   function ev(tipo){
-    if(!sb)return;
+    if(!sb)return Promise.resolve();
     let idioma='es';try{idioma=localStorage.getItem('jcc_lang')||'es';}catch(e){}
     const now=new Date();
-    try{sb.from('regalo_eventos').insert({data:{tipo,pagina:'consciencia',flyer,origen:flyer||o||'directo',idioma,
-      fecha:now.toISOString().split('T')[0],mes:now.toISOString().slice(0,7),ts:now.toISOString()}}).then(()=>{},()=>{});}catch(e){}
+    try{return sb.from('regalo_eventos').insert({data:{tipo,pagina:'consciencia',flyer,origen:flyer||o||'directo',idioma,
+      fecha:now.toISOString().split('T')[0],mes:now.toISOString().slice(0,7),ts:now.toISOString()}}).then(()=>{},()=>{});}catch(e){return Promise.resolve();}
   }
+  // Flyer con 2 QR: ?o=CB-05&a=wa abre directo el grupo de WhatsApp, &a=ig el Instagram (antes cuenta el escaneo y el toque)
+  try{
+    const a=new URLSearchParams(location.search).get('a');
+    const dest=a==='wa'?GRUPO:a==='ig'?'https://www.instagram.com/conscienciaenbuzios':'';
+    if(dest){
+      const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;background:#0E2620;color:#F0D58E;display:flex;align-items:center;justify-content:center;font:600 18px Georgia,serif;text-align:center;padding:20px';
+      d.innerHTML=(a==='wa'?'Abriendo el grupo de WhatsApp…':'Abriendo Instagram…')+'<br><a href="'+dest+'" style="color:#fff;font-size:14px;margin-top:14px;display:inline-block">Si no se abre, tocá acá</a>';
+      document.body.appendChild(d);
+      const ir=()=>location.replace(dest);
+      Promise.race([Promise.all([ev('page_view'),ev(a==='wa'?'cons_whatsapp':'cons_instagram')]),new Promise(r=>setTimeout(r,1500))]).then(ir,ir);
+      try{sessionStorage.setItem('cons_pv_'+(flyer||o||'d'),'1');}catch(e){}
+      return;
+    }
+  }catch(e){}
   try{const k='cons_pv_'+(flyer||o||'d');if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');ev('page_view');}}catch(e){ev('page_view');}
   document.addEventListener('click',e=>{
     const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
