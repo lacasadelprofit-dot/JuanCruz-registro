@@ -108,7 +108,8 @@ a{color:inherit;}
 .est{font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:20px;width:fit-content;}
 .est.disp{background:var(--terra-l);color:var(--terra-d);}
 .est.ya{background:#fff;color:var(--muted);}
-#mapa{height:240px;border-radius:14px;overflow:hidden;}
+#mapa{height:280px;border-radius:14px;overflow:hidden;}
+.ley{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;font-size:12px;color:var(--muted)}.ley span{display:inline-flex;align-items:center;gap:6px}.ley i{width:14px;height:14px;border-radius:50%;display:inline-block}
 .vacio{border:1.5px dashed var(--border);border-radius:14px;padding:26px 14px;text-align:center;font-size:13px;color:var(--muted);background:var(--card2);}
 .gan{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);font-size:13.5px;}
 .gan:last-child{border-bottom:none;}
@@ -168,7 +169,7 @@ const T={
   m1_t:'Ruleta de preguntas',m1_p:'Girá ahora y recibí una pregunta. Sin premio, sin registro.',m2_t:'Búsqueda del tesoro',m2_p:'Encontrá un sticker escondido y ganá un premio.',
   escondidos:'premios todavía escondidos',escondido1:'premio todavía escondido',edicion:'Edición activa en {e}',sin_edicion:'Muy pronto, nuevos stickers',
   premios:'Premios',sorpresa:'Premio sorpresa',disponible:'Disponible',reclamado:'Ya reclamado',sin_stickers:'Muy pronto vas a poder buscar los primeros stickers.',
-  donde:'Dónde encontraron los premios',mapa_vacio:'Cuando alguien encuentre un sticker, vas a ver la zona acá (zona aproximada, no el punto exacto).',zona:'Zona donde se encontró un premio',
+  donde:'Dónde buscar',pista:'Hay un sticker escondido en esta zona',ley_pista:'Sticker escondido (está dentro del círculo)',ley_zona:'Ya encontrado',mapa_vacio:'Cuando alguien encuentre un sticker, vas a ver la zona acá (zona aproximada, no el punto exacto).',zona:'Zona donde se encontró un premio',
   ultimos:'Últimos en ganar',nadie:'Todavía nadie ganó. ¡Podés ser la primera persona!',agendar:'Agendar una sesión por WhatsApp',
   wa_agendar:'Hola Juan Cruz! Vi la Búsqueda del Tesoro y quiero agendar una sesión ✦'},
  pt:{kicker:'Caça ao tesouro',st_h1:'Você encontrou <em>um adesivo com prêmio</em>',chip:'Prêmio surpresa na roleta',
@@ -185,7 +186,7 @@ const T={
   m1_t:'Roleta de perguntas',m1_p:'Gire agora e receba uma pergunta. Sem prêmio, sem cadastro.',m2_t:'Caça ao tesouro',m2_p:'Encontre um adesivo escondido e ganhe um prêmio.',
   escondidos:'prêmios ainda escondidos',escondido1:'prêmio ainda escondido',edicion:'Edição ativa em {e}',sin_edicion:'Em breve, novos adesivos',
   premios:'Prêmios',sorpresa:'Prêmio surpresa',disponible:'Disponível',reclamado:'Já reclamado',sin_stickers:'Em breve você vai poder procurar os primeiros adesivos.',
-  donde:'Onde encontraram os prêmios',mapa_vacio:'Quando alguém encontrar um adesivo, você verá a região aqui (região aproximada, não o ponto exato).',zona:'Região onde um prêmio foi encontrado',
+  donde:'Onde procurar',pista:'Tem um adesivo escondido nesta região',ley_pista:'Adesivo escondido (está dentro do círculo)',ley_zona:'Já encontrado',mapa_vacio:'Quando alguém encontrar um adesivo, você verá a região aqui (região aproximada, não o ponto exato).',zona:'Região onde um prêmio foi encontrado',
   ultimos:'Últimos ganhadores',nadie:'Ninguém ganhou ainda. Pode ser você!',agendar:'Agendar uma sessão pelo WhatsApp',
   wa_agendar:'Oi Juan Cruz! Vi a Caça ao Tesouro e quero agendar uma sessão ✦'},
  en:{kicker:'Treasure hunt',st_h1:'You found <em>a sticker with a prize</em>',chip:'Surprise prize on the wheel',
@@ -202,7 +203,7 @@ const T={
   m1_t:'Question wheel',m1_p:'Spin now and receive a question. No prize, no sign-up.',m2_t:'Treasure hunt',m2_p:'Find a hidden sticker and win a prize.',
   escondidos:'prizes still hidden',escondido1:'prize still hidden',edicion:'Active edition in {e}',sin_edicion:'New stickers coming soon',
   premios:'Prizes',sorpresa:'Surprise prize',disponible:'Available',reclamado:'Already claimed',sin_stickers:'Soon you will be able to look for the first stickers.',
-  donde:'Where the prizes were found',mapa_vacio:'When someone finds a sticker, you will see the area here (approximate area, not the exact spot).',zona:'Area where a prize was found',
+  donde:'Where to look',pista:'There is a hidden sticker in this area',ley_pista:'Hidden sticker (it is inside the circle)',ley_zona:'Already found',mapa_vacio:'When someone finds a sticker, you will see the area here (approximate area, not the exact spot).',zona:'Area where a prize was found',
   ultimos:'Latest winners',nadie:'Nobody has won yet. It could be you!',agendar:'Book a session on WhatsApp',
   wa_agendar:'Hi Juan Cruz! I saw the Treasure Hunt and I want to book a session ✦'}
 };
@@ -326,7 +327,7 @@ function pintarTablero(){
   const L=_tb||[];
   const disp=L.filter(p=>!p.reclamado),gan=L.filter(p=>p.reclamado).sort((a,b)=>new Date(b.fecha||0)-new Date(a.fecha||0));
   const edicion=[...L].reverse().find(p=>p.edicion)?.edicion;
-  const zonas=gan.filter(p=>p.zona_lat!=null&&p.zona_lng!=null);
+  const zonas=gan.filter(p=>p.zona_lat!=null&&p.zona_lng!=null),pistas=disp.filter(p=>p.pista_lat!=null&&p.pista_lng!=null);
   app.innerHTML=`<div class="cab"><h1>${t('tb_h1')}</h1><p>${t('tb_sub')}</p></div>
     <div class="dos">
       <a class="modo modo-a" href="ruleta.html" onclick="ev('click_ruleta')"><h3>${t('m1_t')}</h3><p>${t('m1_p')}</p></a>
@@ -339,21 +340,24 @@ function pintarTablero(){
         :`<div class="pr"><div class="pr-n">${t('sorpresa')}</div><span class="est disp">${t('disponible')}</span></div>`).join('')}</div>`
         :`<div class="vacio">${t('sin_stickers')}</div>`}
     </div>
-    <div class="card"><div class="sec-t">${t('donde')}</div>${zonas.length?'<div id="mapa"></div>':`<div class="vacio">${t('mapa_vacio')}</div>`}</div>
+    <div class="card"><div class="sec-t">${t('donde')}</div>${zonas.length||pistas.length?`<div id="mapa"></div><div class="ley">${pistas.length?`<span><i style="background:rgba(217,165,74,.35);border:2px dashed #D9A54A"></i>${t('ley_pista')}</span>`:''}${zonas.length?`<span><i style="background:rgba(193,122,72,.25);border:1.5px solid #9A5C30"></i>${t('ley_zona')}</span>`:''}</div>`:`<div class="vacio">${t('mapa_vacio')}</div>`}</div>
     <div class="card"><div class="sec-t">${t('ultimos')}</div>
       ${gan.length?gan.slice(0,8).map(p=>`<div class="gan"><span class="gan-u">${p.ganador?ig(p.ganador):t('alguien')}</span><span class="gan-p">${esc(p.premio_ganado||'')}</span></div>`).join(''):`<div style="font-size:13.5px;color:var(--muted)">${t('nadie')}</div>`}
     </div>
     <a class="btn btn-borde" href="https://wa.me/${WA_NUM}?text=${encodeURIComponent(t('wa_agendar'))}" target="_blank" rel="noopener" onclick="ev('agendar_whatsapp')">${t('agendar')}</a>
     <div class="pie"><a href="privacidad.html">${t('privacidad')}</a></div>`;
-  if(zonas.length&&window.L)setTimeout(()=>dibujarMapa(zonas),0);
+  if((zonas.length||pistas.length)&&window.L)setTimeout(()=>dibujarMapa(zonas,pistas),0);
 }
-function dibujarMapa(zonas){
+function dibujarMapa(zonas,pistas=[]){
   if(_mapa){_mapa.remove();_mapa=null;}
   _mapa=window.L.map('mapa',{scrollWheelZoom:false});
   window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:16,attribution:'© OpenStreetMap'}).addTo(_mapa);
   // primero la vista (los círculos necesitan el mapa ya ubicado), después las zonas
-  if(zonas.length===1)_mapa.setView([zonas[0].zona_lat,zonas[0].zona_lng],13);
-  else _mapa.fitBounds(window.L.latLngBounds(zonas.map(z=>[z.zona_lat,z.zona_lng])).pad(.35),{maxZoom:13});
+  const pts=[...pistas.map(z=>[z.pista_lat,z.pista_lng]),...zonas.map(z=>[z.zona_lat,z.zona_lng])];
+  if(pts.length===1)_mapa.setView(pts[0],pistas.length?15:13);
+  else _mapa.fitBounds(window.L.latLngBounds(pts).pad(.35),{maxZoom:15});
+  pistas.forEach(z=>window.L.circle([z.pista_lat,z.pista_lng],{radius:z.pista_radio||300,color:'#D9A54A',weight:2,dashArray:'6 5',fillColor:'#D9A54A',fillOpacity:.22})
+    .bindTooltip(t('pista')).addTo(_mapa));
   zonas.forEach(z=>window.L.circle([z.zona_lat,z.zona_lng],{radius:650,color:'#9A5C30',weight:1.5,fillColor:'#C17A48',fillOpacity:.25})
     .bindTooltip(t('zona')).addTo(_mapa));
 }
