@@ -82,11 +82,27 @@
 .galeria .g-tall{grid-column:span 2;grid-row:span 2}
 .galeria .g-tall img{object-position:50% 70%}
 .galeria .g-half{grid-column:span 3}
+.galeria .g-side{grid-column:span 2}
+/* carrusel de fotos (pedido 10/12): 3 a la vista en compu, deslizable en celular */
+.carru{position:relative}
+.car-pista{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+.car-pista::-webkit-scrollbar{display:none}
+.car-pista .gi{flex:0 0 calc((100% - 20px)/3);margin:0;border-radius:12px;overflow:hidden;aspect-ratio:4/5;scroll-snap-align:start;background:#15372D}
+.car-pista .gi img{width:100%;height:100%;object-fit:cover;display:block}
+.car-b{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:42px;height:42px;border-radius:50%;border:1px solid #D9B55E;background:rgba(14,38,32,.85);color:#F0D58E;font-size:26px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.car-ant{left:-14px}.car-sig{right:-14px}
+.car-b[disabled]{opacity:0;pointer-events:none}
+.car-puntos{display:flex;justify-content:center;gap:7px;margin-top:12px}
+.car-puntos button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:#3F6B5B;cursor:pointer}
+.car-puntos button.on{background:#D9B55E;width:22px;border-radius:5px}
+@media(max-width:760px){.car-pista .gi{flex:0 0 82%;aspect-ratio:4/5}.car-b{display:none}}
 @media(max-width:760px){
   /* celular: mosaico de 2 columnas, fotos una al lado de la otra */
   .galeria,.galeria.solo{grid-template-columns:1fr 1fr;grid-template-rows:none;gap:6px}
   .galeria .gi{grid-column:auto!important;grid-row:auto!important;aspect-ratio:3/4}
   .galeria .g-solo{grid-column:span 2!important;aspect-ratio:4/3}
+  .galeria .g-big.de3{grid-column:span 2!important;aspect-ratio:4/3}
+  .galeria .g-side{aspect-ratio:1}
   .galeria2{grid-template-columns:1fr 1fr!important;gap:6px;margin-top:6px}
   .galeria2 .gi{grid-column:auto!important;aspect-ratio:1}
   .galeria2 .gi:last-child:nth-child(odd){grid-column:span 2!important;aspect-ratio:2/1}
@@ -201,6 +217,11 @@ body{background:#0E2620}
 .logo-cb{width:40px!important;height:40px!important;flex-basis:40px!important}
 .ch img.logo-hero{width:96px;height:96px;aspect-ratio:1;border-radius:50%;border:none;box-shadow:0 0 0 2px #D9B55E,0 0 30px rgba(240,213,142,.30);margin:0 0 22px;display:block}
 @media(max-width:760px){.ch img.logo-hero{width:72px;height:72px;margin:0 0 16px}}
+/* logo y «Comunidad abierta» a la misma altura (pedido 10/12) */
+.ch .hero-marca{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.ch .hero-marca img.logo-hero{margin:0;flex-shrink:0}
+.ch .hero-marca .eyebrow{margin:0}
+@media(max-width:760px){.ch .hero-marca{gap:12px;margin-bottom:16px}}
 .ch{position:relative;overflow:hidden}
 .ch>.wrap{position:relative;z-index:1}
 /* ── Fondo vivo: el caminante del logo camina hacia vos a medida que bajás ── */
@@ -223,7 +244,9 @@ body{background:#0E2620}
 .unirse a{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:40px;font-weight:800;font-size:15.5px;text-decoration:none;padding:14px 16px}
 .unirse .u-wa{flex:1;background:linear-gradient(135deg,#F0D58E,#D9B55E);color:#0E2620}
 .unirse .u-ig{border:1px solid #D9B55E;color:#F0D58E;padding:14px}
-@media(max-width:760px){.unirse{display:flex}body{padding-bottom:84px}}
+/* botón flotante siempre visible (el de arriba se sacó: pedido 10/12) */
+.unirse{display:flex}body{padding-bottom:84px}
+@media(min-width:761px){.unirse{justify-content:center}.unirse .u-wa{flex:0 1 420px}}
 body.desde-flyer .unirse{display:flex}
 body.desde-flyer{padding-bottom:84px}
 </style>
@@ -243,12 +266,13 @@ body.desde-flyer{padding-bottom:84px}
 <section class="ch">
   <div class="wrap">
     <div>
-      <img class="logo-hero" src="img_v2/logo_consciencia_180.png" alt="Logo de Consciencia en Búzios">
-      <div class="eyebrow">Comunidad abierta · Búzios</div>
+      <div class="hero-marca">
+        <img class="logo-hero" src="img_v2/logo_consciencia_180.png" alt="Logo de Consciencia en Búzios">
+        <div class="eyebrow">Comunidad abierta · Búzios</div>
+      </div>
       <h1>Un espacio para encontrarnos, <em>explorar y crear juntos.</em></h1>
       <p class="lead">Somos una comunidad abierta de personas que comparten la curiosidad por la vida, las ganas de explorar nuevas posibilidades y la voluntad de crecer en conjunto.</p>
       <div class="acc">
-        <a class="a-wa" href="https://chat.whatsapp.com/EYAg6qOjwq3F9mv6li9QfY" target="_blank" rel="noopener">Unirme al grupo de WhatsApp</a>
         <a class="a-ir" href="#consciencia">Conocer más ↓</a>
       </div>
     </div>
@@ -301,8 +325,13 @@ body.desde-flyer{padding-bottom:84px}
     <button class="ver-mas" id="verMas">Ver todos los encuentros</button>
     <div id="galWrap">
       <div class="eyebrow" style="margin-top:56px">Así se ven</div>
-      <div class="galeria" id="galeria"></div>
-      <div class="galeria2" id="galeria2"></div>
+      <div class="carru">
+        <button class="car-b car-ant" type="button" aria-label="Anterior" onclick="carMover(-1)">‹</button>
+        <div class="car-pista" id="galeria"></div>
+        <button class="car-b car-sig" type="button" aria-label="Siguiente" onclick="carMover(1)">›</button>
+      </div>
+      <div class="car-puntos" id="carPuntos"></div>
+      <div id="galeria2" style="display:none"></div>
     </div>
     <div class="sumate">
       <div>
@@ -419,8 +448,10 @@ function render(rows){
   const fig=(u,c)=>`<figure class="gi ${c}"><img src="${esc(u)}" alt="${T('Encuentro de Consciencia en Búzios')}" loading="lazy"></figure>`;
   const g1=document.getElementById('galeria'),g2=document.getElementById('galeria2');
   g1.classList.toggle('solo',fotos.length===1);
-  g1.innerHTML=fotos.length===1?fig(fotos[0],'g-solo'):fotos.slice(0,2).map((u,i)=>fig(u,i?'g-tall':'g-big')).join('');
-  const resto=fotos.slice(2);
+  /* carrusel con todas las fotos */
+  g1.innerHTML=fotos.map(u=>fig(u,'')).join('');
+  carIniciar();
+  const resto=[];
   /* filas de 3; si sobran 2 van de a 2 anchas; si sobra 1, las últimas 4 van de a 2 */
   const n=resto.length;
   const span=i=>{if(n===1)return 6;if(n===2||n===4)return 3;const r=n%3;if(r===2&&i>=n-2)return 3;if(r===1&&i>=n-4)return 3;return 2;};
@@ -428,6 +459,23 @@ function render(rows){
   g2.innerHTML=resto.map((u,i)=>fig(u,'').replace('class="gi ','style="grid-column:span '+span(i)+'" class="gi ')).join('');
 }
 
+function carPaso(){const p=document.getElementById('galeria'),f=p&&p.querySelector('.gi');return f?f.getBoundingClientRect().width+10:0;}
+function carMover(d){const p=document.getElementById('galeria');if(!p)return;const max=p.scrollWidth-p.clientWidth-2;
+  if(d>0&&p.scrollLeft>=max)p.scrollTo({left:0});else if(d<0&&p.scrollLeft<=2)p.scrollTo({left:max});else p.scrollBy({left:d*carPaso()});}
+let _carT=null;
+function carIniciar(){
+  const p=document.getElementById('galeria'),pts=document.getElementById('carPuntos');if(!p)return;
+  const n=p.children.length,act=()=>{const paso=carPaso()||1,i=Math.round(p.scrollLeft/paso);
+    [...pts.children].forEach((b,k)=>b.classList.toggle('on',k===Math.min(i,pts.children.length-1)));};
+  const vis=Math.max(1,Math.round(p.clientWidth/(carPaso()||1))),cant=Math.max(1,n-vis+1);
+  pts.innerHTML=n>vis?Array.from({length:cant},(_,k)=>`<button type="button" aria-label="Foto ${k+1}"></button>`).join(''):'';
+  [...pts.children].forEach((b,k)=>b.onclick=()=>p.scrollTo({left:k*carPaso()}));
+  document.querySelectorAll('.car-b').forEach(b=>b.style.display=n>vis?'':'none');
+  p.onscroll=()=>{clearTimeout(p._t);p._t=setTimeout(act,60);};act();
+  clearInterval(_carT);if(n>vis)_carT=setInterval(()=>{if(!document.hidden&&!p.matches(':hover'))carMover(1);},5000);
+  p.addEventListener('touchstart',()=>clearInterval(_carT),{passive:true,once:true});
+}
+window.addEventListener('resize',()=>{clearTimeout(window._carR);window._carR=setTimeout(carIniciar,200);});
 render(FALLBACK);
 if(window.supabase){
   supabase.createClient(SUPA_URL,SUPA_KEY).from('encuentros').select('data')
@@ -476,7 +524,7 @@ if(window.supabase){
     o=sessionStorage.getItem('cons_o')||'';
     if(!o&&document.referrer&&!document.referrer.includes(location.host))o='ref:'+new URL(document.referrer).hostname;
   }catch(e){}
-  const flyer=/^CB-\d{1,3}$/i.test(o)?o.toUpperCase():null;
+  const flyer=/^[A-Z]{2,4}-[A-Z0-9]{1,8}$/i.test(o)?o.toUpperCase():null; // BZ-01, AR-01, CF-01, CB-01, BZ-POSADA
   if(flyer)document.body.classList.add('desde-flyer');
   let sb=null;try{if(window.supabase)sb=supabase.createClient(SUPA_URL,SUPA_KEY);}catch(e){}
   function ev(tipo){
