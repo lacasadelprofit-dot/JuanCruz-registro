@@ -299,5 +299,28 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelector
 <script src="v2_i18n.js"></script>
 <script src="v2_nav.js"></script>
 <script src="v2_guias.js"></script>
+<script>
+/* Folletos JCC con QR (Admin → Marketing → 🖨️ Imprimibles): ?o=JCC-BZ-01 cuenta el escaneo (anónimo) y los toques
+   de WhatsApp / Instagram en regalo_eventos (pagina 'jcc'). &a=ig = segundo QR del folleto: abre directo el Instagram. */
+(function(){
+  let f=null;
+  try{const o=(new URLSearchParams(location.search).get('o')||'').trim().toUpperCase();
+    if(/^(JCC|CALLE)-[A-Z]{2,4}-[A-Z0-9]{1,8}$/.test(o)){f=o;sessionStorage.setItem('jcc_folleto',o);}else f=sessionStorage.getItem('jcc_folleto');}catch(e){}
+  if(!f||!window.supabase)return;
+  const sb=window.__sbV2=window.__sbV2||supabase.createClient('https://vffmnyjjawvvctcqzkvj.supabase.co','sb_publishable_A1rJIiXHSg6TQYT2gKQHUw_UTwmS76t');
+  const ev=tipo=>{let idioma='es';try{idioma=localStorage.getItem('jcc_lang')||'es';}catch(e){}const n=new Date();
+    try{return sb.from('regalo_eventos').insert({data:{tipo,pagina:'jcc',flyer:f,origen:'folleto '+f,idioma,fecha:n.toISOString().split('T')[0],mes:n.toISOString().slice(0,7),ts:n.toISOString()}}).then(()=>{},()=>{});}catch(e){return Promise.resolve();}};
+  const IG='https://www.instagram.com/juancruzconsciencia';
+  if(new URLSearchParams(location.search).get('a')==='ig'){
+    const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;background:#1B1712;color:#F3E6CF;display:flex;align-items:center;justify-content:center;font:600 18px Georgia,serif;text-align:center;padding:20px';
+    d.innerHTML='Abriendo Instagram…<br><a href="'+IG+'" style="color:#fff;font-size:14px;margin-top:14px;display:inline-block">Si no se abre, tocá acá</a>';document.body.appendChild(d);
+    const ir=()=>location.replace(IG);Promise.race([Promise.all([ev('page_view'),ev('jcc_instagram')]),new Promise(r=>setTimeout(r,1500))]).then(ir,ir);
+    try{sessionStorage.setItem('jcc_pv_'+f,'1');}catch(e){}return;
+  }
+  try{if(!sessionStorage.getItem('jcc_pv_'+f)){sessionStorage.setItem('jcc_pv_'+f,'1');ev('page_view');}}catch(e){ev('page_view');}
+  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+    if(/wa\.me|whatsapp\.com/.test(a.href))ev('jcc_whatsapp');else if(a.href.includes('instagram.com'))ev('jcc_instagram');},true);
+})();
+</script>
 </body>
 </html>

@@ -204,19 +204,22 @@ const SHARE_ICO='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="curren
 const svgIco=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICO[d]}</svg>`;
 
 /* ── ORIGEN: código del flyer (?f=BUZ-01) u otro origen (?o=instagram) ── */
-const CIUDADES={BUZ:'Búzios',ARR:'Arraial do Cabo',CAB:'Cabo Frío'};
+const CIUDADES={BUZ:'Búzios',ARR:'Arraial do Cabo',CAB:'Cabo Frío',BZ:'Búzios',AR:'Arraial do Cabo',CF:'Cabo Frío'};
 const ORIG=(()=>{
   let f='',o='';
   try{
     const q=new URLSearchParams(location.search);
     const raw=(q.get('f')||q.get('o')||q.get('utm_source')||'').trim();
-    if(/^[A-Za-z]{3}-?\d{1,2}$/.test(raw)){const m=raw.toUpperCase().match(/^([A-Z]{3})-?(\d{1,2})$/);f=m[1]+'-'+m[2].padStart(2,'0');}
+    // flyers nuevos (Admin → 🖨️ Imprimibles): RULETA-BZ-01, RULETA-AR-POSADA…
+    if(/^(RULETA|CALLE|JCC|CONSCIENCIA)-[A-Za-z]{2,4}-[A-Za-z0-9]{1,8}$/i.test(raw))f=raw.toUpperCase();
+    else if(/^[A-Za-z]{3}-?\d{1,2}$/.test(raw)){const m=raw.toUpperCase().match(/^([A-Z]{3})-?(\d{1,2})$/);f=m[1]+'-'+m[2].padStart(2,'0');}
     else if(raw)o=raw.toLowerCase().slice(0,40);
     if(f||o)sessionStorage.setItem('jcc_ruleta_orig',JSON.stringify({f,o}));
     else{const s=JSON.parse(sessionStorage.getItem('jcc_ruleta_orig')||'null');if(s){f=s.f;o=s.o;}}
     if(!f&&!o){const r=document.referrer?new URL(document.referrer).hostname.replace(/^www\.|^l\.|^m\./,''):'';o=(r&&r!==location.hostname)?r:'directo';}
   }catch(e){o=o||'directo';}
-  return{flyer:f||null,ciudad:f?(CIUDADES[f.slice(0,3)]||null):null,origen:f?('flyer '+f):o};
+  const cKey=f?(/^[A-Z]+-[A-Z]{2,4}-/.test(f)?f.split('-')[1]:f.slice(0,3)):'';
+  return{flyer:f||null,ciudad:f?(CIUDADES[cKey]||null):null,origen:f?('flyer '+f):o};
 })();
 // la landing usa ?o= para el origen: se lo pasamos a los links
 (function(){
@@ -242,6 +245,14 @@ function ev(tipo,extra={}){
       fecha:now.toISOString().split('T')[0],mes:now.toISOString().slice(0,7),ts:now.toISOString(),...extra}}).then();
   }catch(e){}
 }
+/* segundo QR del flyer de la ruleta (&a=ig): cuenta el escaneo y abre directo el Instagram */
+(function(){
+  if(new URLSearchParams(location.search).get('a')!=='ig')return;
+  const IG='https://www.instagram.com/juancruzconsciencia';
+  const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;background:#1B1712;color:#F3E6CF;display:flex;align-items:center;justify-content:center;font:600 18px Georgia,serif;text-align:center;padding:20px';
+  d.innerHTML='Abriendo Instagram…<br><a href="'+IG+'" style="color:#fff;font-size:14px;margin-top:14px;display:inline-block">Si no se abre, tocá acá</a>';
+  document.body.appendChild(d);ev('ruleta_instagram');setTimeout(()=>location.replace(IG),1000);
+})();
 
 /* ── PREGUNTAS ── */
 let PREGS=[];

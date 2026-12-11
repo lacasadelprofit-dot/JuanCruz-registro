@@ -524,7 +524,7 @@ if(window.supabase){
     o=sessionStorage.getItem('cons_o')||'';
     if(!o&&document.referrer&&!document.referrer.includes(location.host))o='ref:'+new URL(document.referrer).hostname;
   }catch(e){}
-  const flyer=/^[A-Z]{2,4}-[A-Z0-9]{1,8}$/i.test(o)?o.toUpperCase():null; // BZ-01, AR-01, CF-01, CB-01, BZ-POSADA
+  const flyer=/^([A-Z]{2,12}-)?[A-Z]{2,4}-[A-Z0-9]{1,8}$/i.test(o)?o.toUpperCase():null; // CONSCIENCIA-BZ-01 (nuevos) · BZ-01 (los primeros impresos)
   if(flyer)document.body.classList.add('desde-flyer');
   let sb=null;try{if(window.supabase)sb=supabase.createClient(SUPA_URL,SUPA_KEY);}catch(e){}
   function ev(tipo){
