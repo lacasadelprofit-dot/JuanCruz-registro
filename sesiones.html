@@ -477,7 +477,7 @@
   let HORAS=['08:00','09:20','10:40','18:30','19:50'],DIAS=[1,2,3,4,5];const VISTA=21;let ANTICIP_HS=2;  // anticipación mínima: Agenda → ⏰ Horarios
   const SES={barras:'Barras de Access',proceso_cuerpos:'Proceso de Cuerpos',mes_energetico:'Mes Energético'};
   const SERV={barras:'barras',proceso_cuerpos:'proceso_cuerpos',mes_energetico:'barras'};
-  const SENIA={barras:[150,35,'45.000'],proceso_cuerpos:[200,45,'60.000'],mes_energetico:[150,35,'45.000']},PIX='04572950741',ALIAS='juancruzconsciencia';
+  const SENIA=window.V2_SENIA={barras:[150,35,'45.000'],proceso_cuerpos:[200,45,'60.000'],mes_energetico:[150,35,'45.000']},PIX='04572950741',ALIAS='juancruzconsciencia';
   const T=s=>window.v2t?window.v2t(s):s;
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const sb=window.supabase?(window.__sbV2=window.__sbV2||supabase.createClient(SUPA_URL,SUPA_KEY)):null;
@@ -612,6 +612,7 @@
 })();
 </script>
 <script src="v2_i18n.js"></script>
+<script src="v2_precios.js"></script>
 <script src="v2_nav.js"></script>
 </body>
 </html>

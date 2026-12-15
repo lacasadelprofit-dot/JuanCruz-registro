@@ -68,6 +68,50 @@
       "destination": "/consciencia.html"
     },
     {
+      "source": "/sesiones",
+      "destination": "/sesiones.html"
+    },
+    {
+      "source": "/comunidad",
+      "destination": "/comunidad.html"
+    },
+    {
+      "source": "/aprender-barras",
+      "destination": "/aprender-barras.html"
+    },
+    {
+      "source": "/aliados",
+      "destination": "/aliados.html"
+    },
+    {
+      "source": "/camino",
+      "destination": "/camino.html"
+    },
+    {
+      "source": "/explorar",
+      "destination": "/explorar.html"
+    },
+    {
+      "source": "/tesoro",
+      "destination": "/tesoro.html"
+    },
+    {
+      "source": "/ruleta",
+      "destination": "/ruleta.html"
+    },
+    {
+      "source": "/regalos",
+      "destination": "/regalos.html"
+    },
+    {
+      "source": "/privacidad",
+      "destination": "/privacidad.html"
+    },
+    {
+      "source": "/terminos",
+      "destination": "/terminos.html"
+    },
+    {
       "source": "/:lugar([a-z0-9-]+)",
       "destination": "/aliado.html"
     },

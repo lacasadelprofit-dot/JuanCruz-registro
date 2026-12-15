@@ -3073,6 +3073,8 @@
   window.v2lang=()=>L;
   window.v2loc=()=>({es:'es-AR',pt:'pt-BR',en:'en-US'})[L];
   window.v2t=s=>{if(L==='es')return s;const t=DYN[s]||TX[norm(s)];return t?t[IDX[L]]:s;};
+  /* v2_precios.js lo llama antes de cambiar un precio: anota el texto original para poder seguir traduciéndolo */
+  window.v2marcar=el=>{if(!el)return;const u=unidad(el);if(!u||u.dataset.k)return;const k=norm(u.textContent);if(TX[k]){u.dataset.k=k;u.dataset.es=u.innerHTML;}};
   const ATTRS=['placeholder','alt','aria-label','title','data-label','data-wa'];
   function aplicar(){
     document.documentElement.lang=L==='pt'?'pt-BR':L;
