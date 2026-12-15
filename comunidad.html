@@ -76,6 +76,23 @@
   .galeria2 .gi{grid-column:auto!important;aspect-ratio:1}
   .galeria2 .gi:last-child:nth-child(odd){grid-column:span 2!important;aspect-ratio:2/1}
 }
+/* carrusel de fotos (pedido 10/12): 3 a la vista en compu, deslizable en celular */
+.carru{position:relative}
+.car-pista{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+.car-pista::-webkit-scrollbar{display:none}
+.car-pista .gi{flex:0 0 calc((100% - 20px)/3);margin:0;border-radius:12px;overflow:hidden;aspect-ratio:4/5;scroll-snap-align:start;background:#33261B}
+.car-pista .gi img{width:100%;height:100%;object-fit:cover;display:block}
+.car-b{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:42px;height:42px;border-radius:50%;border:1px solid #E8A87C;background:rgba(43,32,22,.88);color:#FFE2C8;font-size:26px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.car-ant{left:-14px}.car-sig{right:-14px}
+.car-b[disabled]{opacity:0;pointer-events:none}
+.car-puntos{display:flex;justify-content:center;gap:7px;margin-top:12px}
+.car-puntos button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:#6B4E36;cursor:pointer}
+.car-puntos button.on{background:#E8A87C;width:22px;border-radius:5px}
+@media(max-width:760px){.car-pista .gi{flex:0 0 82%;aspect-ratio:4/5}.car-b{display:none}}
+.consc-intro{gap:48px;align-items:center;margin-bottom:56px}
+.consc-intro>img{width:100%;max-width:440px;justify-self:end;aspect-ratio:4/5;object-fit:cover;border-radius:200px 200px 18px 18px;display:block}
+.consc h2 em{color:#E8A87C;font-weight:500}
+@media(max-width:760px){.consc-intro>img{max-width:340px;justify-self:center}}
 .pas .thumbs{display:flex;gap:6px;padding:8px 8px 0}
 .pas .thumbs button{flex:1;aspect-ratio:1;border:2px solid transparent;border-radius:8px;overflow:hidden;padding:0;cursor:pointer;background:none}
 .pas .thumbs button.on{border-color:var(--terra)}
@@ -161,8 +178,8 @@
       </a>
       <a href="#consciencia" class="card">
         <span class="badge" style="background:var(--verde-l);color:var(--verde)">Consciencia en Búzios</span>
-        <h3>Un espacio para encontrarnos, explorar y crear juntos</h3>
-        <p>Encuentros abiertos y gratuitos para conectar con nosotros mismos, con la naturaleza y con otras personas.</p>
+        <h3>Un espacio para encontrarnos, explorar y crear en comunidad</h3>
+        <p>Encuentros abiertos y gratuitos para conectar con nuestro interior, con la naturaleza y con otras personas.</p>
         <span class="ir" style="color:var(--verde)">Conocé más ↓</span>
       </a>
     </div>
@@ -210,12 +227,19 @@
 <!-- ═════ CONSCIENCIA EN BÚZIOS ═════ -->
 <section class="sec consc" id="consciencia">
   <div class="wrap">
-    <div class="eyebrow">Consciencia en Búzios</div>
-    <h2 style="max-width:760px">Un espacio para encontrarnos, explorar y crear juntos.</h2>
+    <div class="g2 consc-intro">
+      <div>
+        <div class="eyebrow">Consciencia en Búzios</div>
+        <h2>Un espacio para encontrarnos, <em>explorar y crear en comunidad.</em></h2>
+        <p class="lead">Somos una comunidad abierta de personas que comparten la curiosidad por la vida, las ganas de explorar nuevas posibilidades y la voluntad de crecer en conjunto.</p>
+      </div>
+      <img id="heroFoto" src="https://vffmnyjjawvvctcqzkvj.supabase.co/storage/v1/object/public/encuentros/galeria-consciencia/1795409714504-0.jpg" alt="Encuentro de Consciencia en Búzios">
+    </div>
+
+    <div class="eyebrow">Qué hacemos</div>
     <div class="g2" style="gap:48px;align-items:start;margin-top:8px">
       <div>
-        <p class="lead">Somos una comunidad abierta de personas que comparten la curiosidad por la vida, las ganas de explorar nuevas posibilidades y la voluntad de crecer en conjunto.</p>
-        <p class="lead" style="margin-top:16px">A través de encuentros, preguntas, experiencias, movimiento y naturaleza, creamos oportunidades para conectar con nosotros mismos y con otras personas.</p>
+        <p class="lead">A través de encuentros, experiencias, movimiento y naturaleza, creamos oportunidades para conectar con nuestro interior y con otras personas.</p>
         <div class="libre"><span class="li">✦</span><b>Encuentros abiertos y gratuitos</b></div>
       </div>
       <div class="card">
@@ -226,19 +250,19 @@
           <li>Experiencias y talleres</li>
           <li>Meditación y movimiento</li>
           <li>Naturaleza y aventuras</li>
-          <li>Iniciativas creadas entre todos</li>
+          <li>Iniciativas creadas en comunidad</li>
         </ul>
       </div>
     </div>
 
     <div class="eyebrow" style="margin-top:56px">Los pilares de la comunidad</div>
     <div class="pilares">
-      <div class="pilar"><span class="pn">1</span><h3>Todos son bienvenidos</h3><p>No importa de dónde venís, qué hacés, qué sabés o cuáles son tus creencias.</p><p>No necesitás experiencia previa, conocimientos específicos ni cumplir ningún requisito para participar.</p><p>Cada persona tiene un lugar y es bienvenida tal como es.</p></div>
-      <div class="pilar"><span class="pn">2</span><h3>Respeto por las diferencias</h3><p>Somos personas diferentes, con historias, experiencias, perspectivas y formas de ver la vida.</p><p>Escuchamos sin juzgar, respetamos las opiniones de los demás y entendemos que no necesitamos pensar igual para compartir.</p><p>No buscamos tener razón, sino ampliar nuestras perspectivas.</p></div>
-      <div class="pilar"><span class="pn">3</span><h3>Libertad para ser</h3><p>Cada persona elige cómo quiere participar, qué desea compartir y qué experiencias quiere explorar.</p><p>No imponemos creencias, herramientas, prácticas ni formas de pensar.</p><p>Cada uno es responsable de sus propias elecciones y experiencias.</p></div>
-      <div class="pilar"><span class="pn">4</span><h3>Todos tenemos algo para aportar</h3><p>No hay una única persona que tenga todo el conocimiento ni alguien que deba estar siempre al frente.</p><p>Cada integrante puede compartir sus talentos, conocimientos, intereses, experiencias e inquietudes.</p><p>Podés participar, aprender, proponer, facilitar o simplemente disfrutar de lo que otros comparten.</p></div>
+      <div class="pilar"><span class="pn">1</span><h3>Hay lugar para cada persona</h3><p>No importa de dónde venís, qué hacés, qué sabés o cuáles son tus creencias.</p><p>No necesitás experiencia previa, conocimientos específicos ni cumplir ningún requisito para participar.</p><p>Cada persona tiene un lugar y es bienvenida tal como es.</p></div>
+      <div class="pilar"><span class="pn">2</span><h3>Respeto por las diferencias</h3><p>Somos personas diferentes, con historias, experiencias, perspectivas y formas de ver la vida.</p><p>Escuchamos sin juzgar, respetamos las opiniones de otras personas y entendemos que no necesitamos pensar igual para compartir.</p><p>No buscamos tener razón, sino ampliar nuestras perspectivas.</p></div>
+      <div class="pilar"><span class="pn">3</span><h3>Libertad para ser</h3><p>Cada persona elige cómo quiere participar, qué desea compartir y qué experiencias quiere explorar.</p><p>No imponemos creencias, herramientas, prácticas ni formas de pensar.</p><p>Cada persona es responsable de sus propias elecciones y experiencias.</p></div>
+      <div class="pilar"><span class="pn">4</span><h3>Cada persona tiene algo para aportar</h3><p>No hay una única persona que tenga todo el conocimiento ni alguien que deba estar siempre al frente.</p><p>Cada integrante puede compartir sus talentos, conocimientos, intereses, experiencias e inquietudes.</p><p>Podés participar, aprender, proponer, facilitar o simplemente disfrutar de lo que comparten otras personas.</p></div>
       <div class="pilar"><span class="pn">5</span><h3>Creamos en conjunto</h3><p>La comunidad no es un servicio que alguien ofrece ni un espacio que pertenece a una sola persona.</p><p>Es una construcción colectiva.</p><p>Las iniciativas nacen de las personas que forman parte.</p></div>
-      <div class="pilar"><span class="pn">6</span><h3>Comunidad orgánica</h3><p class="psub">La comunidad está en constante evolución.</p><p>No somos una estructura cerrada ni tenemos todas las respuestas.</p><p>Estamos abiertos a nuevas ideas, propuestas, personas y posibilidades.</p><p>Aprendemos de nuestras experiencias, revisamos nuestras formas de hacer las cosas y permitimos que la comunidad evolucione con quienes la integran.</p></div>
+      <div class="pilar"><span class="pn">6</span><h3>Comunidad orgánica</h3><p class="psub">La comunidad está en constante evolución.</p><p>No somos una estructura cerrada ni tenemos todas las respuestas.</p><p>Nos abrimos a nuevas ideas, propuestas, personas y posibilidades.</p><p>Aprendemos de nuestras experiencias, revisamos nuestras formas de hacer las cosas y permitimos que la comunidad evolucione con quienes la integran.</p></div>
     </div>
 
     <div id="consProxWrap" style="display:none;margin-top:56px">
@@ -246,17 +270,22 @@
       <div id="consProx"></div>
     </div>
     <div class="cstats">
-      <div><b id="cNum">15</b><span id="cDesde">encuentros desde julio</span></div>
+      <div><b id="cNum">15</b><span id="cDesde">encuentros</span></div>
       <div><b id="cPart">177</b><span>participaciones</span></div>
       <div><b id="cFac">17</b><span>personas facilitaron</span></div>
     </div>
     <div class="eyebrow">Cada encuentro, un sentido distinto</div>
     <div class="encs" id="encs"></div>
-    <button class="ver-mas" id="verMas">Ver todos los encuentros</button>
+    <button class="ver-mas" id="verMas">Ver más encuentros</button>
     <div id="galWrap">
       <div class="eyebrow" style="margin-top:56px">Así se ven</div>
-      <div class="galeria" id="galeria"></div>
-      <div class="galeria2" id="galeria2"></div>
+      <div class="carru">
+        <button class="car-b car-ant" type="button" aria-label="Anterior" onclick="carMover(-1)">‹</button>
+        <div class="car-pista" id="galeria"></div>
+        <button class="car-b car-sig" type="button" aria-label="Siguiente" onclick="carMover(1)">›</button>
+      </div>
+      <div class="car-puntos" id="carPuntos"></div>
+      <div id="galeria2" style="display:none"></div>
     </div>
     <div class="sumate">
       <div>
@@ -367,23 +396,27 @@ function render(rows){
   document.getElementById('consProx').innerHTML=cProx.map(eventoHTML).join('');
   const facs=new Set();cPas.forEach(r=>facNombres(r.facilitadores).forEach(n=>facs.add(n.toLowerCase())));
   document.getElementById('cNum').textContent=cPas.length;
-  document.getElementById('cDesde').textContent=cPas.length?T('encuentros desde ')+fD(cPas[cPas.length-1].fecha,{month:'long'}):T('encuentros');
+  document.getElementById('cDesde').textContent=T(cPas.length===1?'encuentro':'encuentros');
   document.getElementById('cPart').textContent=cPas.reduce((t,r)=>t+(+r.participantes||0),0);
   document.getElementById('cFac').textContent=facs.size;
   const encsEl=document.getElementById('encs');
   encsEl.innerHTML=cPas.map(encCard).join('');
   const vm=document.getElementById('verMas');
-  vm.style.display=cPas.length>9?'':'none';vm.textContent=T('Ver todos los encuentros');
-  vm.onclick=function(){const abrir=!!encsEl.querySelector('.enc.oculto');encsEl.querySelectorAll('.enc').forEach((x,i)=>{if(i>=9)x.classList.toggle('oculto',!abrir)});this.textContent=abrir?T('Ver menos'):T('Ver todos los encuentros');};
+  vm.style.display=cPas.length>9?'':'none';vm.textContent=T('Ver más encuentros');
+  vm.onclick=function(){const abrir=!!encsEl.querySelector('.enc.oculto');encsEl.querySelectorAll('.enc').forEach((x,i)=>{if(i>=9)x.classList.toggle('oculto',!abrir)});this.textContent=abrir?T('Ver menos'):T('Ver más encuentros');};
   /* galería: fotos generales + fotos de cada encuentro */
   const gal=rows.find(r=>r&&r.tipo==='galeria'&&r.comunidad==='consciencia'&&r.activo!==false);
-  const fotos=[...new Set([...((gal&&gal.fotos)||[]),...cPas.flatMap(r=>r.fotos||[])].filter(Boolean))].slice(0,11);
+  let fotos=[...new Set([...((gal&&gal.fotos)||[]),...cPas.flatMap(r=>r.fotos||[])].filter(Boolean))].slice(0,12);
+  /* la primera foto de la galería (Admin → Encuentros → 📷 Fotos del mosaico) es la foto de bienvenida; abajo van las demás */
+  const hf=document.getElementById('heroFoto');if(hf&&fotos.length>1){if(hf.getAttribute('src')!==fotos[0])hf.src=fotos[0];fotos=fotos.slice(1);}
   document.getElementById('galWrap').style.display=fotos.length?'':'none';
   const fig=(u,c)=>`<figure class="gi ${c}"><img src="${esc(u)}" alt="${T('Encuentro de Consciencia en Búzios')}" loading="lazy"></figure>`;
   const g1=document.getElementById('galeria'),g2=document.getElementById('galeria2');
   g1.classList.toggle('solo',fotos.length===1);
-  g1.innerHTML=fotos.length===1?fig(fotos[0],'g-solo'):fotos.slice(0,2).map((u,i)=>fig(u,i?'g-tall':'g-big')).join('');
-  const resto=fotos.slice(2);
+  /* carrusel con todas las fotos */
+  g1.innerHTML=fotos.map(u=>fig(u,'')).join('');
+  carIniciar();
+  const resto=[];
   /* filas de 3; si sobran 2 van de a 2 anchas; si sobra 1, las últimas 4 van de a 2 */
   const n=resto.length;
   const span=i=>{if(n===1)return 6;if(n===2||n===4)return 3;const r=n%3;if(r===2&&i>=n-2)return 3;if(r===1&&i>=n-4)return 3;return 2;};
@@ -391,6 +424,23 @@ function render(rows){
   g2.innerHTML=resto.map((u,i)=>fig(u,'').replace('class="gi ','style="grid-column:span '+span(i)+'" class="gi ')).join('');
 }
 
+function carPaso(){const p=document.getElementById('galeria'),f=p&&p.querySelector('.gi');return f?f.getBoundingClientRect().width+10:0;}
+function carMover(d){const p=document.getElementById('galeria');if(!p)return;const max=p.scrollWidth-p.clientWidth-2;
+  if(d>0&&p.scrollLeft>=max)p.scrollTo({left:0});else if(d<0&&p.scrollLeft<=2)p.scrollTo({left:max});else p.scrollBy({left:d*carPaso()});}
+let _carT=null;
+function carIniciar(){
+  const p=document.getElementById('galeria'),pts=document.getElementById('carPuntos');if(!p)return;
+  const n=p.children.length,act=()=>{const paso=carPaso()||1,i=Math.round(p.scrollLeft/paso);
+    [...pts.children].forEach((b,k)=>b.classList.toggle('on',k===Math.min(i,pts.children.length-1)));};
+  const vis=Math.max(1,Math.round(p.clientWidth/(carPaso()||1))),cant=Math.max(1,n-vis+1);
+  pts.innerHTML=n>vis?Array.from({length:cant},(_,k)=>`<button type="button" aria-label="Foto ${k+1}"></button>`).join(''):'';
+  [...pts.children].forEach((b,k)=>b.onclick=()=>p.scrollTo({left:k*carPaso()}));
+  document.querySelectorAll('.car-b').forEach(b=>b.style.display=n>vis?'':'none');
+  p.onscroll=()=>{clearTimeout(p._t);p._t=setTimeout(act,60);};act();
+  clearInterval(_carT);if(n>vis)_carT=setInterval(()=>{if(!document.hidden&&!p.matches(':hover'))carMover(1);},5000);
+  p.addEventListener('touchstart',()=>clearInterval(_carT),{passive:true,once:true});
+}
+window.addEventListener('resize',()=>{clearTimeout(window._carR);window._carR=setTimeout(carIniciar,200);});
 render(FALLBACK);
 if(window.supabase){
   supabase.createClient(SUPA_URL,SUPA_KEY).from('encuentros').select('data')

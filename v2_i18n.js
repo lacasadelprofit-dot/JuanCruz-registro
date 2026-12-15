@@ -3,6 +3,62 @@
    Para traducir un texto nuevo: agregalo en TX con la clave = el texto en español (tal cual se lee). */
 (function(){
   const TX={
+"Un espacio para encontrarnos, explorar y crear en comunidad.": [
+"Um espaço para nos encontrarmos, <em>explorar e criar em comunidade.</em>",
+"A space to meet, <em>explore and create in community.</em>"
+],
+"Un espacio para encontrarnos, explorar y crear en comunidad": [
+"Um espaço para nos encontrarmos, explorar e criar em comunidade",
+"A space to meet, explore and create in community"
+],
+"Encuentros abiertos y gratuitos para conectar con nuestro interior, con la naturaleza y con otras personas.": [
+"Encontros abertos e gratuitos para nos conectarmos com nosso interior, com a natureza e com outras pessoas.",
+"Open, free gatherings to connect with our inner selves, with nature and with other people."
+],
+"Qué hacemos": [
+"O que fazemos",
+"What we do"
+],
+"Conocer más ↓": [
+"Saiba mais ↓",
+"Learn more ↓"
+],
+"A través de encuentros, experiencias, movimiento y naturaleza, creamos oportunidades para conectar con nuestro interior y con otras personas.": [
+"Por meio de encontros, experiências, movimento e natureza, criamos oportunidades para nos conectarmos com nosso interior e com outras pessoas.",
+"Through gatherings, experiences, movement and nature, we create opportunities to connect with our inner selves and with other people."
+],
+"Iniciativas creadas en comunidad": [
+"Iniciativas criadas em comunidade",
+"Initiatives created in community"
+],
+"Hay lugar para cada persona": [
+"Há lugar para cada pessoa",
+"There's a place for each person"
+],
+"Escuchamos sin juzgar, respetamos las opiniones de otras personas y entendemos que no necesitamos pensar igual para compartir.": [
+"Escutamos sem julgar, respeitamos as opiniões de outras pessoas e entendemos que não precisamos pensar igual para compartilhar.",
+"We listen without judgment, respect other people's opinions and understand that we don't need to think alike to share."
+],
+"Cada persona es responsable de sus propias elecciones y experiencias.": [
+"Cada pessoa é responsável por suas próprias escolhas e experiências.",
+"Each person is responsible for their own choices and experiences."
+],
+"Cada persona tiene algo para aportar": [
+"Cada pessoa tem algo para contribuir",
+"Each person has something to contribute"
+],
+"Podés participar, aprender, proponer, facilitar o simplemente disfrutar de lo que comparten otras personas.": [
+"Você pode participar, aprender, propor, facilitar ou simplesmente aproveitar o que outras pessoas compartilham.",
+"You can take part, learn, propose, facilitate or simply enjoy what other people share."
+],
+"Nos abrimos a nuevas ideas, propuestas, personas y posibilidades.": [
+"Nos abrimos a novas ideias, propostas, pessoas e possibilidades.",
+"We open ourselves to new ideas, proposals, people and possibilities."
+],
+"Ver más encuentros": [
+"Ver mais encontros",
+"See more gatherings"
+],
 "¿Qué te gustaría que sea posible? (podés elegir varias)": [
 "O que você gostaria que fosse possível? <span style=\"font-weight:400;color:var(--muted)\">(pode escolher várias)</span>",
 "What would you like to be possible? <span style=\"font-weight:400;color:var(--muted)\">(you can pick several)</span>"
@@ -112,9 +168,9 @@
 "\"O que mudaria se você se desse um mês inteiro de espaço?\"",
 "\"What would change if you gave yourself a whole month of space?\""
 ],
-"Ahorrás R$ 200": [
-"Você economiza R$ 200",
-"You save R$ 200"
+"Ahorrás R$ 300": [
+"Você economiza R$ 300",
+"You save R$ 300"
 ],
 "Duración": [
 "Duração",
@@ -408,13 +464,13 @@
 "4 × 60 minutos · Presencial",
 "4 × 60 minutes · In person"
 ],
-"Seña de R$ 100": [
-"Sinal de R$ 100",
-"R$ 100 deposit"
-],
 "Seña de R$ 150": [
 "Sinal de R$ 150",
 "R$ 150 deposit"
+],
+"Seña de R$ 200": [
+"Sinal de R$ 200",
+"R$ 200 deposit"
 ],
 "¿Qué sabe tu cuerpo que vos todavía no estás escuchando?": [
 "O que o seu corpo sabe que você ainda não está escutando?",
@@ -428,9 +484,9 @@
 "O que mudaria se você se desse um mês inteiro de espaço?",
 "What would change if you gave yourself a whole month of space?"
 ],
-"Mes Energético4 sesiones · R$ 700": [
-"Mês Energético<small>4 sessões · R$ 700</small>",
-"Energy Month<small>4 sessions · R$ 700</small>"
+"Mes Energético4 sesiones · R$ 1.000": [
+"Mês Energético<small>4 sessões · R$ 1.000</small>",
+"Energy Month<small>4 sessions · R$ 1.000</small>"
 ],
 "Nombre": [
 "Nome",
@@ -694,13 +750,13 @@
 "Horário",
 "Time"
 ],
-"Barras de Access60 minutos · R$ 200": [
-"Barras de Access<small>60 minutos · R$ 200</small>",
-"Access Bars<small>60 minutes · R$ 200</small>"
+"Barras de Access60 minutos · R$ 300": [
+"Barras de Access<small>60 minutos · R$ 300</small>",
+"Access Bars<small>60 minutes · R$ 300</small>"
 ],
-"Proceso de Cuerpos60 minutos · R$ 300": [
-"Proceso de Cuerpos<small>60 minutos · R$ 300</small>",
-"Body Process<small>60 minutes · R$ 300</small>"
+"Proceso de Cuerpos60 minutos · R$ 400": [
+"Proceso de Cuerpos<small>60 minutos · R$ 400</small>",
+"Body Process<small>60 minutes · R$ 400</small>"
 ],
 "Cargando horarios…": [
 "Carregando horários…",
@@ -1250,17 +1306,17 @@
 "Presencial em Búzios, Cabo Frio ou Arraial do Cabo. De segunda a sexta, de manhã e à noite.",
 "In person in Búzios, Cabo Frio or Arraial do Cabo. Monday to Friday, mornings and evenings."
 ],
-"Barras de AccessR$ 200": [
-"<span>Barras de Access</span><span>R$ 200</span>",
-"<span>Access Bars</span><span>R$ 200</span>"
+"Barras de AccessR$ 300": [
+"<span>Barras de Access</span><span>R$ 300</span>",
+"<span>Access Bars</span><span>R$ 300</span>"
 ],
-"Proceso de CuerposR$ 300": [
-"<span>Processo Corporal</span><span>R$ 300</span>",
-"<span>Body Process</span><span>R$ 300</span>"
+"Proceso de CuerposR$ 400": [
+"<span>Processo Corporal</span><span>R$ 400</span>",
+"<span>Body Process</span><span>R$ 400</span>"
 ],
-"Mes Energético (4 sesiones)R$ 700": [
-"<span>Mês Energético (4 sessões)</span><span>R$ 700</span>",
-"<span>Energy Month (4 sessions)</span><span>R$ 700</span>"
+"Mes Energético (4 sesiones)R$ 1.000": [
+"<span>Mês Energético (4 sessões)</span><span>R$ 1.000</span>",
+"<span>Energy Month (4 sessions)</span><span>R$ 1.000</span>"
 ],
 "Elegir sesión y turno": [
 "Escolher sessão e horário",
@@ -1382,17 +1438,17 @@
 "Para um aniversário, uma data especial ou só porque sim. Escolha o que presentear e eu te envio o gift card pronto para mandar.",
 "For a birthday, an anniversary or just because. Choose what to give and I'll send you the gift card ready to forward."
 ],
-"Sesión de BarrasR$ 200": [
-"<b>Sessão de Barras</b><span>R$ 200</span>",
-"<b>Bars session</b><span>R$ 200</span>"
+"Sesión de BarrasR$ 300": [
+"<b>Sessão de Barras</b><span>R$ 300</span>",
+"<b>Bars session</b><span>R$ 300</span>"
 ],
-"Mes EnergéticoR$ 700 · 4 sesiones": [
-"<b>Mês Energético</b><span>R$ 700 · 4 sessões</span>",
-"<b>Energy Month</b><span>R$ 700 · 4 sessions</span>"
+"Mes EnergéticoR$ 1.000 · 4 sesiones": [
+"<b>Mês Energético</b><span>R$ 1.000 · 4 sessões</span>",
+"<b>Energy Month</b><span>R$ 1.000 · 4 sessions</span>"
 ],
-"R$ 700 · 4 sesiones": [
-"R$ 700 · 4 sessões",
-"R$ 700 · 4 sessions"
+"R$ 1.000 · 4 sesiones": [
+"R$ 1.000 · 4 sessões",
+"R$ 1.000 · 4 sessions"
 ],
 "Clase de BarrasUSD 330": [
 "<b>Aula de Barras</b><span>USD 330</span>",
@@ -1534,17 +1590,17 @@
 "Olá Juan Cruz, quero presentear um gift card da Aula de Barras de Access (USD 330)",
 "Hi Juan Cruz, I'd like to give a gift card for the Access Bars Class (USD 330)"
 ],
-"Hola Juan Cruz, quiero regalar una gift card de un Proceso de Cuerpos (R$ 300)": [
-"Olá Juan Cruz, quero presentear um gift card de um Processo Corporal (R$ 300)",
-"Hi Juan Cruz, I'd like to give a gift card for a Body Process (R$ 300)"
+"Hola Juan Cruz, quiero regalar una gift card de un Proceso de Cuerpos (R$ 400)": [
+"Olá Juan Cruz, quero presentear um gift card de um Processo Corporal (R$ 400)",
+"Hi Juan Cruz, I'd like to give a gift card for a Body Process (R$ 400)"
 ],
-"Hola Juan Cruz, quiero regalar una gift card de una sesión de Barras de Access (R$ 200)": [
-"Olá Juan Cruz, quero presentear um gift card de uma sessão de Barras de Access (R$ 200)",
-"Hi Juan Cruz, I'd like to give a gift card for an Access Bars session (R$ 200)"
+"Hola Juan Cruz, quiero regalar una gift card de una sesión de Barras de Access (R$ 300)": [
+"Olá Juan Cruz, quero presentear um gift card de uma sessão de Barras de Access (R$ 300)",
+"Hi Juan Cruz, I'd like to give a gift card for an Access Bars session (R$ 300)"
 ],
-"Hola Juan Cruz, quiero regalar una gift card del Mes Energético (R$ 700)": [
-"Olá Juan Cruz, quero presentear um gift card do Mês Energético (R$ 700)",
-"Hi Juan Cruz, I'd like to give a gift card for the Energy Month (R$ 700)"
+"Hola Juan Cruz, quiero regalar una gift card del Mes Energético (R$ 1.000)": [
+"Olá Juan Cruz, quero presentear um gift card do Mês Energético (R$ 1.000)",
+"Hi Juan Cruz, I'd like to give a gift card for the Energy Month (R$ 1.000)"
 ],
 "Hola Juan Cruz, quiero saber por dónde empezar": [
 "Olá Juan Cruz, quero saber por onde começar",
